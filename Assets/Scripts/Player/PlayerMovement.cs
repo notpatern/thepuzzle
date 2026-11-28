@@ -65,6 +65,9 @@ public class PlayerMovement : IGravitable
         }
 
         m_velocity = m_horizontalVelocity + m_verticalVelocity;
+
+        Move();
+        Depenetrate();
     }
 
     private void UpdateCameraData()
@@ -76,8 +79,6 @@ public class PlayerMovement : IGravitable
     public void FixedUpdate()
     {
 
-        Move();
-        Depenetrate();
     }
 
     public void SetOwner(Player player)
@@ -312,6 +313,6 @@ public class PlayerMovement : IGravitable
 
     private void Move()
     {
-        playerTransform.position += m_velocity * Time.fixedDeltaTime;
+        playerTransform.position += m_velocity * Time.deltaTime;
     }
 }

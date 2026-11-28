@@ -26,10 +26,18 @@ public class PlayerCamera : MonoBehaviour
         m_lastPlayerRotation = m_player.rotation;
     }
 
+    private Vector2 m_delta = Vector2.zero;
     public void UpdateCameraAngles(Vector2 delta)
+    {
+        m_delta = delta;
+    }
+
+    private void Update()
     {
         //float framePosition = (Time.time - Time.fixedTime) / Time.fixedDeltaTime;
         //m_cameraHolder.position = Vector3.Lerp(lastPlayerPosition, currentPlayerPosition, framePosition);
+
+        transform.position = m_cameraHolder.position;
         
         if (m_player.rotation != m_lastPlayerRotation)
         {
@@ -37,8 +45,8 @@ public class PlayerCamera : MonoBehaviour
             m_lastPlayerRotation = m_player.rotation;
         }
 
-        float yawDelta = delta.x * 50f * Time.deltaTime;
-        float pitchDelta = delta.y * 50f * Time.deltaTime;
+        float yawDelta = m_delta.x * 0.01f *30f;
+        float pitchDelta = m_delta.y * 0.01f * 30f;
 
         m_cameraForward = Quaternion.AngleAxis(yawDelta, m_player.up) * m_cameraForward;
 
@@ -50,7 +58,7 @@ public class PlayerCamera : MonoBehaviour
         m_cameraForward = Quaternion.AngleAxis(appliedDelta, cameraRight) * m_cameraForward;
         m_cameraForward = m_cameraForward.normalized;
 
-        m_cameraHolder.rotation = Quaternion.LookRotation(m_cameraForward, m_player.up);
+        transform.rotation = Quaternion.LookRotation(m_cameraForward, m_player.up);
 
         Vector3 flatForward = Vector3.ProjectOnPlane(m_cameraForward, m_player.up).normalized;
         m_orientation.rotation = Quaternion.LookRotation(flatForward, m_player.up);
