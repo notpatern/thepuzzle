@@ -60,11 +60,11 @@ Transform:
   m_GameObject: {fileID: 6141034267489241586}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.42000008, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 8630750685071923404}
+  m_Father: {fileID: 1002469130804751428}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!20 &943472795160778443
 Camera:
@@ -181,13 +181,50 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: df357f2a83f7b6042856d514ea543202, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerCamera
+  m_playerInputsGameEvent: {fileID: 11400000, guid: d58bb433e1f3c3d4697b878b49df8990, type: 2}
   lastPlayerPosition: {x: 0, y: 0, z: 0}
   currentPlayerPosition: {x: 0, y: 0, z: 0}
+  m_cameraPrimary: {fileID: 1002469130804751428}
   m_cameraHolder: {fileID: 8916202015901992846}
   m_orientation: {fileID: 6095109767070403233}
   m_player: {fileID: 8630750685071923404}
   m_pitchMin: -89
   m_pitchMax: 89
+  m_cameraTilt: 7
+  m_sidewaysTiltSpeed: 2
+  m_forwardTiltSpeed: 2.5
+--- !u!1 &6626800592420736530
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1002469130804751428}
+  m_Layer: 0
+  m_Name: CameraPrimary
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1002469130804751428
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6626800592420736530}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.555, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 6961599313705187261}
+  m_Father: {fileID: 8630750685071923404}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &6819476659476940343
 GameObject:
   m_ObjectHideFlags: 0
@@ -421,7 +458,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 6961599313705187261}
+  - {fileID: 1002469130804751428}
   - {fileID: 7702972386566542715}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -439,14 +476,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Player
   m_cameraObject: {fileID: 6961599313705187261}
   m_playerMovement:
+    m_playerInputsGameEvent: {fileID: 11400000, guid: d58bb433e1f3c3d4697b878b49df8990, type: 2}
     m_alignTurnRate: 5
-    m_walkable:
-      serializedVersion: 2
-      m_Bits: 64
     m_capsuleCollider: {fileID: 7696765973770122132}
     m_walkableCollider: {fileID: 4856210087547001261}
     m_groundAccel: 30
-    m_groundSpeedCap: 15
+    m_groundSpeedCap: 20
     m_friction: 6
     m_airAccel: 110
     m_airCap: 1

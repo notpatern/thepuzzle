@@ -2855,13 +2855,17 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 5576533611341716571, guid: c670f81583ef28f4298f1200456c058e, type: 3}
-      propertyPath: m_playerMovement.m_groundSpeedCap
-      value: 20
+    - target: {fileID: 2529181238435087979, guid: c670f81583ef28f4298f1200456c058e, type: 3}
+      propertyPath: m_cameraTilt
+      value: 7
       objectReference: {fileID: 0}
-    - target: {fileID: 5881925736221987273, guid: c670f81583ef28f4298f1200456c058e, type: 3}
-      propertyPath: m_Enabled
-      value: 0
+    - target: {fileID: 2529181238435087979, guid: c670f81583ef28f4298f1200456c058e, type: 3}
+      propertyPath: m_forwardTiltSpeed
+      value: 2.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2529181238435087979, guid: c670f81583ef28f4298f1200456c058e, type: 3}
+      propertyPath: m_sidewaysTiltSpeed
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 8336375865082800707, guid: c670f81583ef28f4298f1200456c058e, type: 3}
       propertyPath: m_Name
@@ -27158,7 +27162,7 @@ Transform:
   m_GameObject: {fileID: 1654720246}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -10.516, y: 15.68, z: -62.09}
+  m_LocalPosition: {x: -10.516, y: 16.39, z: -63.046}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -33317,9 +33321,9 @@ SceneRoots:
   - {fileID: 659926361}
   - {fileID: 832575519}
   - {fileID: 5944014363129958766}
-  - {fileID: 19927620}
   - {fileID: 1714727503}
   - {fileID: 1654720249}
   - {fileID: 1190161815}
   - {fileID: 955591997}
   - {fileID: 1651997304}
+  - {fileID: 19927620}

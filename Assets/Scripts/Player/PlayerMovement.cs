@@ -14,6 +14,7 @@ public class PlayerMovement : IGravitable
     private const int GROUND_RMASK = 1 << GROUND_LAYER;
     private const int DEFAULT_MASK = 1 << DEFAULT_LAYER;
 
+    [SerializeField] private S_HorizontalPlayerInputs m_playerInputsGameEvent;
     [SerializeField] private float m_alignTurnRate;
     [SerializeField] private CapsuleCollider m_capsuleCollider;
     [SerializeField] private CapsuleCollider m_walkableCollider;
@@ -99,6 +100,7 @@ public class PlayerMovement : IGravitable
     public void OnMoveInputs(Vector2 input)
     {
         m_movementInputs = input;
+        m_playerInputsGameEvent.FireEvent(input);
     }
 
     public void OnJumpInput(bool jumpQueued)
