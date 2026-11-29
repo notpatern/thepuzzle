@@ -5,10 +5,13 @@ public class PlayerMovement : IGravitable
 {
     private Transform playerTransform;
     private Transform m_cameraTransform;
-    private Player m_owner; 
+    private Player m_owner;
+
+    private const int WALKABLE_LAYER = 6;
+    private const int GROUND_LAYER = 3;
+    private const int DEFAULT_LAYER = 0;
 
     [SerializeField] private float m_alignTurnRate;
-    [SerializeField] private LayerMask m_walkable;
     [SerializeField] private CapsuleCollider m_capsuleCollider;
     [SerializeField] private CapsuleCollider m_walkableCollider;
 
@@ -110,18 +113,19 @@ public class PlayerMovement : IGravitable
     private void CheckGround()
     {
         RaycastHit hit; // might need this later
-        if (!Physics.Raycast(playerTransform.position, -m_currentWalkableNormal, out hit, 1.05f))
+        if (Physics.Raycast(playerTransform.position, -m_currentWalkableNormal, out hit, 1.05f) &&  
+            (hit.collider.gameObject.layer == WALKABLE_LAYER || hit.collider.gameObject.layer == GROUND_LAYER))
         {
-            m_isGrounded = false;
+            m_isGrounded = true;
+            UselessGameFeelMethodThatIWantedToImplementBecauseItsFun(hit);
             return;
         }
-        m_isGrounded = true;
-        UselessGameFeelMethodThatIWantedToImplementBecauseItsFun(hit);
+        m_isGrounded = false;
     }
 
     private void UselessGameFeelMethodThatIWantedToImplementBecauseItsFun(RaycastHit hit)
     {
-        if ((m_walkable.value & (1 << hit.transform.gameObject.layer)) == 0)
+        if (hit.transform.gameObject.layer == WALKABLE_LAYER || hit.transform.gameObject.layer == GROUND_LAYER)
         {
             if (Vector3.Dot(hit.normal, playerTransform.up) > 0.98f)
             {
@@ -135,7 +139,7 @@ public class PlayerMovement : IGravitable
     {
         Vector3[] points = GetCapsuleColliderPoints(m_walkableCollider);
 
-        Collider[] overlaps = OverlapCapsule(points[0], points[1], m_walkableCollider.radius, m_walkable);
+        Collider[] overlaps = OverlapCapsule(points[0], points[1], m_walkableCollider.radius, WALKABLE_LAYER);
 
         Vector3 normal = Vector3.zero;
         float bestAlignment = float.MinValue;
@@ -155,7 +159,7 @@ public class PlayerMovement : IGravitable
                 float alignment = Vector3.Dot(direction, playerTransform.up);
                 if (alignment > bestAlignment)
                 {
-                    if ((m_walkable.value & (1 << col.transform.gameObject.layer)) == 0)
+                    if ((WALKABLE_LAYER & (1 << col.transform.gameObject.layer)) == 0)
                     {
                         if (alignment < 0.8f)
                         {
@@ -172,7 +176,7 @@ public class PlayerMovement : IGravitable
         if (normal != Vector3.zero)
         {
             RaycastHit hit;
-            if (Physics.Raycast(playerTransform.position, -playerTransform.up, out hit, 3f, m_walkable))
+            if (Physics.Raycast(playerTransform.position, -playerTransform.up, out hit, 3f, WALKABLE_LAYER))
             {
                 m_currentWalkableNormal = normal;
             }
@@ -285,7 +289,7 @@ public class PlayerMovement : IGravitable
 
         foreach (Collider col in overlaps)
         {
-            if (col.gameObject.layer == 0)
+            if (col.gameObject.layer == DEFAULT_LAYER)
             {
                 continue;
             }
