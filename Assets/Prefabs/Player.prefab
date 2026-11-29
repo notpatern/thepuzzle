@@ -474,7 +474,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 298f9c56d5066e14c9d5fd527ee8d997, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player
-  m_cameraObject: {fileID: 6961599313705187261}
+  m_cameraObject: {fileID: 1002469130804751428}
   m_playerMovement:
     m_playerInputsGameEvent: {fileID: 11400000, guid: d58bb433e1f3c3d4697b878b49df8990, type: 2}
     m_alignTurnRate: 5
@@ -487,4 +487,4 @@ MonoBehaviour:
     m_airCap: 1
     m_jumpForce: 4
   m_interact:
-    m_interactDistance: 2
+    m_interactDistance: 4

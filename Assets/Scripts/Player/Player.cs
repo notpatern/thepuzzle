@@ -10,7 +10,7 @@ public class Player : MonoBehaviour
 
     void Awake()
     {
-        m_camera = m_cameraObject.GetComponent<PlayerCamera>();
+        m_camera = m_cameraObject.GetComponentInChildren<PlayerCamera>();
     }   
 
     private void Start()
