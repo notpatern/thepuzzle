@@ -70,12 +70,6 @@ public class PlayerMovement : IGravitable
         Depenetrate();
     }
 
-    private void UpdateCameraData()
-    {
-        m_owner.GetCamera().lastPlayerPosition = m_owner.GetCamera().currentPlayerPosition;
-        m_owner.GetCamera().currentPlayerPosition = playerTransform.position;
-    }
-
     public void FixedUpdate()
     {
 

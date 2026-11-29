@@ -2,13 +2,15 @@ using UnityEngine;
 
 public class Chicken : MonoBehaviour, IGravitable, IInteractable
 {
-    [SerializeField] private Collider m_collider;
-    private bool m_isInEnclosure = false;
     [SerializeField] private Vector3 m_gravityDirection;
-    
+    [SerializeField] Rigidbody m_rb;
+    private bool m_isInEnclosure = false;
+    private Vector3 m_velocity = Vector3.zero;
+    private Vector3 m_verticalVelocity = Vector3.zero;
+    private Vector3 m_horizontalVelocity = Vector3.zero;
+
     void Start()
     {
-        m_collider = GetComponent<Collider>(); 
     }
 
     public GameObject Interact()
@@ -18,7 +20,12 @@ public class Chicken : MonoBehaviour, IGravitable, IInteractable
 
     public void ApplyGravity()
     {
-         
+        m_verticalVelocity += m_gravityDirection * (Gravity.Instance().GetGravity());
+    }
+    private void DecomposeVelocity()
+    {
+        m_verticalVelocity = transform.up * Vector3.Dot(m_velocity, transform.up);
+        m_horizontalVelocity = m_velocity - m_verticalVelocity;
     }
 
     public void ChangeGravityDirection(Vector3 normal)
@@ -26,24 +33,16 @@ public class Chicken : MonoBehaviour, IGravitable, IInteractable
         Gravity.Instance().SetGravityDirection(normal);
     }
 
-    private void OnTriggerEnter(Collider collision)
-    {
-        if (collision.tag == "Enclosure")
-        {
-            if (!m_isInEnclosure)
-            {
-                m_isInEnclosure = true;    
-            }
-        }
-        
-        if (collision.gameObject.layer == LayerMask.NameToLayer("Walkable"))
-        {
-            ChangeGravityDirection(-collision.gameObject.transform.up);
-        }
-    }
-
     void Update()
     {
-        
+        DecomposeVelocity();
+        ApplyGravity();
+        m_velocity = m_horizontalVelocity * Time.deltaTime + m_verticalVelocity * Time.deltaTime;
+        Move();
     }
+
+    private void Move()
+    {
+        m_rb.AddForce(m_velocity, ForceMode.Impulse);
+    } 
 }

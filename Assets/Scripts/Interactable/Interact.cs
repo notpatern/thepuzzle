@@ -26,10 +26,13 @@ public class Interact
             Physics.Raycast(m_transform.position, m_transform.forward, out RaycastHit hit, m_interactDistance);
             if (hit.transform)
             {
-                IInteractable interactable = hit.transform.parent.GetComponentInChildren<IInteractable>();
+                IInteractable interactable = hit.transform.GetComponentInChildren<IInteractable>();
                 if (interactable != null)
                 {
                     m_heldObject = interactable.Interact();
+                    Rigidbody rb = m_heldObject.GetComponent<Rigidbody>();
+                    rb.isKinematic = true;
+                    rb.interpolation = RigidbodyInterpolation.None;
                     m_heldObject.transform.parent = m_transform; 
                     m_isHolding = true;
                 }
@@ -37,6 +40,9 @@ public class Interact
         }
         else
         {
+            Rigidbody rb = m_heldObject.GetComponent<Rigidbody>();
+            rb.isKinematic = false;
+            rb.interpolation = RigidbodyInterpolation.Interpolate;
             m_isHolding = false;
             m_heldObject.transform.SetParent(null);
             m_heldObject = null;
