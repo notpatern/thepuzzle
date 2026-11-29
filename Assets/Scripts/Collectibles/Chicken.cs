@@ -4,7 +4,6 @@ public class Chicken : MonoBehaviour, IGravitable, IInteractable
 {
     [SerializeField] private Vector3 m_gravityDirection;
     [SerializeField] Rigidbody m_rb;
-    private bool m_isInEnclosure = false;
     private Vector3 m_velocity = Vector3.zero;
     private Vector3 m_verticalVelocity = Vector3.zero;
     private Vector3 m_horizontalVelocity = Vector3.zero;

@@ -45,8 +45,8 @@ public class PlayerCamera : MonoBehaviour
             m_lastPlayerRotation = m_player.rotation;
         }
 
-        float yawDelta = m_delta.x * 0.01f *30f;
-        float pitchDelta = m_delta.y * 0.01f * 30f;
+        float yawDelta = m_delta.x  * 30f * Time.deltaTime;
+        float pitchDelta = m_delta.y * 30f * Time.deltaTime;
 
         m_cameraForward = Quaternion.AngleAxis(yawDelta, m_player.up) * m_cameraForward;
 
