@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2459588061630395617}
-  - component: {fileID: 4320098318192444627}
+  - component: {fileID: 8200730151884716917}
   m_Layer: 0
   m_Name: ChickenCollider
   m_TagString: Chicken
@@ -27,13 +27,13 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1.4685, y: 1.4685, z: 1.4685}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 5364805712410464285}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!65 &4320098318192444627
-BoxCollider:
+--- !u!135 &8200730151884716917
+SphereCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -51,7 +51,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
+  m_Radius: 0.5
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &5938196288295259508
 GameObject:
@@ -139,27 +139,27 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 606dacecee60f0f4a80a0a53dee87cdf, type: 3}
       propertyPath: m_LocalScale.x
-      value: 45.1
+      value: 36.330303
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 606dacecee60f0f4a80a0a53dee87cdf, type: 3}
       propertyPath: m_LocalScale.y
-      value: 45.1
+      value: 36.330303
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 606dacecee60f0f4a80a0a53dee87cdf, type: 3}
       propertyPath: m_LocalScale.z
-      value: 45.1
+      value: 36.330303
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 606dacecee60f0f4a80a0a53dee87cdf, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: 0.0000000057952
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 606dacecee60f0f4a80a0a53dee87cdf, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: -0.0095731
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 606dacecee60f0f4a80a0a53dee87cdf, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0
+      value: 0.00081605
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 606dacecee60f0f4a80a0a53dee87cdf, type: 3}
       propertyPath: m_LocalRotation.w

@@ -19,7 +19,7 @@ public class Player : MonoBehaviour
         m_playerMovement.SetPlayerTransform(transform);
         m_playerMovement.SetCameraTransform(m_cameraObject);
         m_playerMovement.SetOwner(this);
-        m_interact.Start(m_cameraObject);
+        m_interact.Start(m_cameraObject, GetComponent<Collider>());
     }
 
     public PlayerCamera GetCamera()
@@ -37,11 +37,6 @@ public class Player : MonoBehaviour
         return m_interact;
     }
 
-    public void OnDrawGizmos()
-    {
-        m_interact.OnDrawGizmos();
-    }
-
     private void Update()
     {
         m_playerMovement.Update();
@@ -50,5 +45,6 @@ public class Player : MonoBehaviour
     private void FixedUpdate()
     {
         m_playerMovement.FixedUpdate();
+        m_interact.FixedUpdate();
     }
 }

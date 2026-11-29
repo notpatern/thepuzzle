@@ -20,6 +20,7 @@ public class PlayerCamera : MonoBehaviour
     [SerializeField] private float m_cameraTilt;
     [SerializeField] private float m_sidewaysTiltSpeed;
     [SerializeField] private float m_forwardTiltSpeed;
+    [SerializeField] private float m_sensitivity;
 
     private Vector3 m_cameraForward;
     private float m_currentPitch;
@@ -100,8 +101,8 @@ public class PlayerCamera : MonoBehaviour
             m_lastPlayerRotation = m_player.rotation;
         }
 
-        float yawDelta = m_delta.x  * 30f * Time.deltaTime;
-        float pitchDelta = m_delta.y * 30f * Time.deltaTime;
+        float yawDelta = m_delta.x * m_sensitivity * 0.01f;
+        float pitchDelta = m_delta.y * m_sensitivity * 0.01f;
 
         m_cameraForward = Quaternion.AngleAxis(yawDelta, m_player.up) * m_cameraForward;
 
