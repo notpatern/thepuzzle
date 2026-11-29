@@ -2855,6 +2855,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 5576533611341716571, guid: c670f81583ef28f4298f1200456c058e, type: 3}
+      propertyPath: m_playerMovement.m_groundSpeedCap
+      value: 20
+      objectReference: {fileID: 0}
     - target: {fileID: 5881925736221987273, guid: c670f81583ef28f4298f1200456c058e, type: 3}
       propertyPath: m_Enabled
       value: 0
@@ -9914,7 +9918,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &659926361
 Transform:
   m_ObjectHideFlags: 0
