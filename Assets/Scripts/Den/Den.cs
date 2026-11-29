@@ -36,6 +36,5 @@ public class Den : MonoBehaviour
     }
 
     //TODO: REFACTOR THIS TO TAKE INTO DESIGNATED CHICKENS AND MAKE IT BETTER IN THE UPDATE
-    //TODO: CHICKEN MESS THE GRAVITY UP
-    //TODO: Fix the den collider being walked on
+    //TODO: fix make the chicken grab better
 }
