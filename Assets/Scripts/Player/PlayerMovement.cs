@@ -10,6 +10,9 @@ public class PlayerMovement : IGravitable
     private const int WALKABLE_LAYER = 6;
     private const int GROUND_LAYER = 3;
     private const int DEFAULT_LAYER = 0;
+    private const int WALKABLE_MASK = 1 << WALKABLE_LAYER;
+    private const int GROUND_RMASK = 1 << GROUND_LAYER;
+    private const int DEFAULT_MASK = 1 << DEFAULT_LAYER;
 
     [SerializeField] private float m_alignTurnRate;
     [SerializeField] private CapsuleCollider m_capsuleCollider;
@@ -139,7 +142,7 @@ public class PlayerMovement : IGravitable
     {
         Vector3[] points = GetCapsuleColliderPoints(m_walkableCollider);
 
-        Collider[] overlaps = OverlapCapsule(points[0], points[1], m_walkableCollider.radius, WALKABLE_LAYER);
+        Collider[] overlaps = OverlapCapsule(points[0], points[1], m_walkableCollider.radius, WALKABLE_MASK);
 
         Vector3 normal = Vector3.zero;
         float bestAlignment = float.MinValue;
@@ -159,7 +162,7 @@ public class PlayerMovement : IGravitable
                 float alignment = Vector3.Dot(direction, playerTransform.up);
                 if (alignment > bestAlignment)
                 {
-                    if ((WALKABLE_LAYER & (1 << col.transform.gameObject.layer)) == 0)
+                    if (WALKABLE_LAYER == col.gameObject.layer)
                     {
                         if (alignment < 0.8f)
                         {
@@ -176,7 +179,7 @@ public class PlayerMovement : IGravitable
         if (normal != Vector3.zero)
         {
             RaycastHit hit;
-            if (Physics.Raycast(playerTransform.position, -playerTransform.up, out hit, 3f, WALKABLE_LAYER))
+            if (Physics.Raycast(playerTransform.position, -playerTransform.up, out hit, 3f, WALKABLE_MASK))
             {
                 m_currentWalkableNormal = normal;
             }
