@@ -164,7 +164,7 @@ public class PlayerMovement : IGravitable
     {
         if (hit.transform.gameObject.layer == WALKABLE_LAYER || hit.transform.gameObject.layer == GROUND_LAYER)
         {
-            if (Vector3.Dot(hit.normal, playerTransform.up) > 0.98f)
+            if (Vector3.Dot(hit.normal, playerTransform.up) > 0.8f)
             {
                 m_currentWalkableNormal = hit.normal;
                 AlignToSurface(hit.normal);
@@ -281,7 +281,7 @@ public class PlayerMovement : IGravitable
     public void ApplyGravity()
     {
         //m_verticalVelocity -= playerTransform.up * m_gravity * Time.deltaTime;
-        ChangeGravityDirection(-playerTransform.up);
+        ChangeGravityDirection(-m_currentWalkableNormal);
         m_verticalVelocity +=
             Gravity.Instance().GetGravityDirection() * (Gravity.Instance().GetGravity() * Time.deltaTime);
     }
