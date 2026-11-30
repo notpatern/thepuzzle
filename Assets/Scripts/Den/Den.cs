@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections.Generic;
+using TMPro;
 
 public class Den : MonoBehaviour
 {
@@ -12,6 +13,10 @@ public class Den : MonoBehaviour
     [SerializeField] private Material m_winMat;
     [SerializeField] private MeshRenderer m_meshRenderer;
     [SerializeField] private Animator m_animator;
+    [SerializeField] private Transform m_canva;
+    [SerializeField] private TextMeshProUGUI m_capacityText;
+
+    private bool m_isCanvaActive = false;
 
     private List<Collider> m_chickenList = new List<Collider>();
 
@@ -40,6 +45,7 @@ public class Den : MonoBehaviour
     private void Start()
     {
         m_meshRenderer.material = m_defaultMat;
+        m_canva.gameObject.SetActive(false);
     }
 
     private void Update()
@@ -61,8 +67,21 @@ public class Den : MonoBehaviour
                 m_isValid = false;
             }
         }
+        if (m_chickenList.Count > 0)
+        {
+            if (!m_isCanvaActive)
+            {
+                m_canva.gameObject.SetActive(true);
+            }
+            m_isCanvaActive = true;
+            m_capacityText.text = m_chickenList.Count.ToString() + " / " + m_requiredChickens;
+        }
+        else if (m_isCanvaActive && m_chickenList.Count == 0)
+        {
+            m_isCanvaActive = false;
+            m_canva.gameObject.SetActive(false);
+        }
     }
 
-    //TODO: REFACTOR THIS TO TAKE INTO DESIGNATED CHICKENS AND MAKE IT BETTER IN THE UPDATE
-    //TODO: fix make the chicken grab better
+    //TODO: REFACTOR THIS TO TAKE INTO DESIGNATED CHICKENS
 }
