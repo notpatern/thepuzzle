@@ -9,9 +9,11 @@ public class PlayerMovement : IGravitable
 
     private const int WALKABLE_LAYER = 6;
     private const int GROUND_LAYER = 3;
+    private const int INVERT_LAYER = 7;
     private const int DEFAULT_LAYER = 0;
     private const int WALKABLE_MASK = 1 << WALKABLE_LAYER;
     private const int GROUND_RMASK = 1 << GROUND_LAYER;
+    private const int INVERT_MASK = 1 << INVERT_LAYER;
     private const int DEFAULT_MASK = 1 << DEFAULT_LAYER;
 
     [SerializeField] private S_HorizontalPlayerInputs m_playerInputsGameEvent;
@@ -51,6 +53,7 @@ public class PlayerMovement : IGravitable
         BuildWishDirection();
         CheckGround();
         CheckWalkable();
+        InvertTimerStep();
         
         DecomposeVelocity();
 
@@ -126,6 +129,35 @@ public class PlayerMovement : IGravitable
             return;
         }
         m_isGrounded = false;
+    }
+
+    private float m_invertTimer = 0.8f;
+    private float m_invertTime = 0;
+    private bool m_isInverting = false;
+    private void InvertGravity()
+    {
+        if (!m_isInverting)
+        {
+            m_isInverting = true;
+            m_currentWalkableNormal *= -1;
+        }
+    }
+
+    private void InvertTimerStep()
+    {
+        if (!m_isInverting)
+        {
+            return;
+        }
+        
+        if (m_invertTime <= m_invertTimer)
+        {
+            m_invertTime += Time.deltaTime;
+        } else
+        {
+            m_invertTime = 0;
+            m_isInverting = false;
+        }
     }
 
     private void UselessGameFeelMethodThatIWantedToImplementBecauseItsFun(RaycastHit hit)
@@ -286,16 +318,24 @@ public class PlayerMovement : IGravitable
         return Physics.OverlapCapsule(point1, point2, radius, layerMask);
     }
 
+    private bool m_isInInvertContact = false;
+    private bool m_wasInInvertContact = false;
     private void Depenetrate()
     {
         Vector3[] playerPoints = GetCapsuleColliderPoints(m_capsuleCollider);
 
         Collider[] overlaps = OverlapCapsule(playerPoints[0], playerPoints[1], m_capsuleCollider.radius);
 
+        m_isInInvertContact = false;
         foreach (Collider col in overlaps)
         {
             if (col.gameObject.layer == DEFAULT_LAYER)
             {
+                continue;
+            }
+            if (col.gameObject.layer == INVERT_LAYER)
+            {
+                m_isInInvertContact = true;
                 continue;
             }
             if (Physics.ComputePenetration(
@@ -311,6 +351,16 @@ public class PlayerMovement : IGravitable
                 playerTransform.position += direction * distance;
                 ClipVelocity(direction);
             }
+        }
+        CheckLastInvertContact();
+        m_wasInInvertContact = m_isInInvertContact;
+    }
+
+    private void CheckLastInvertContact()
+    {
+        if (!m_isInInvertContact && m_wasInInvertContact)
+        {
+            InvertGravity();
         }
     }
 

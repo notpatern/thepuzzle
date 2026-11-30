@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 6346070444914464098}
   - component: {fileID: 3727638794248720635}
   m_Layer: 3
-  m_Name: Wall
+  m_Name: T_Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
