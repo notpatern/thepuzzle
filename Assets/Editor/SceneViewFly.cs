@@ -8,7 +8,7 @@ public static class SceneViewFly
     public static float LookSensitivity = 0.2f;
     public static float MoveSpeed = 10f;
     public static float BoostMultiplier = 3f;
-    public static bool LockHorizon = false;
+    public static bool LockHorizon = true;
 
     private const float MinimumAngleFromUp = 1f;
     private const float MaximumAngleFromUp = 179f;
