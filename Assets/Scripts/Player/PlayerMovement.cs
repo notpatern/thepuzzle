@@ -229,7 +229,23 @@ public class PlayerMovement : IGravitable
 
     private void AlignToSurface(Vector3 surfaceNormal)
     {
-        Quaternion desiredRotation = Quaternion.FromToRotation(playerTransform.up, surfaceNormal) * playerTransform.rotation;
+        Vector3 up = playerTransform.up;
+        Quaternion delta;
+
+        if (Vector3.Dot(up, surfaceNormal) < -0.999f)
+        {
+            Vector3 rollAxis = Vector3.ProjectOnPlane(m_cameraTransform.forward, up);
+            if (rollAxis.sqrMagnitude < 0.0001f)
+                rollAxis = playerTransform.forward;
+
+            delta = Quaternion.AngleAxis(180f, rollAxis.normalized);
+        }
+        else
+        {
+            delta = Quaternion.FromToRotation(up, surfaceNormal);
+        }
+
+        Quaternion desiredRotation = delta * playerTransform.rotation;
         playerTransform.rotation = Quaternion.Slerp(playerTransform.rotation, desiredRotation, Time.deltaTime * m_alignTurnRate);
 
         SnapToNormal(surfaceNormal, 0.1f);

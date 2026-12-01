@@ -48623,7 +48623,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2529181238435087979, guid: c670f81583ef28f4298f1200456c058e, type: 3}
       propertyPath: m_sensitivity
-      value: 30
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: 5576533611341716571, guid: c670f81583ef28f4298f1200456c058e, type: 3}
       propertyPath: m_interact.m_breakDistance
